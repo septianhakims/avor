@@ -109,6 +109,13 @@ intro
     .to(trio, { y: () => innerHeight * 0.18, scale: 0.93 }, 0)
     .to('.hero__bgword', { y: () => innerHeight * -0.12 }, 0);
 
+  // di HP (tanpa hover): tap langsung di foto untuk pindah fokus
+  trio.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'mouse') return;
+    const r = trio.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    focus(x < 0.33 ? 0 : x > 0.67 ? 2 : 1);
+  });
   // di HP (tanpa hover) bisa tap label
   btns.forEach((b) => b.addEventListener('click', () => focus(Number(b.dataset.i))));
 })();

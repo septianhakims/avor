@@ -523,29 +523,70 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 /* ================= RESPONSIVE ================= */
+/* kata dalam judul tidak boleh terpotong di tengah (SplitText bikin tiap huruf inline-block) */
+.statement__title .line > span { white-space: nowrap; }
+
+/* ---------- tablet & HP ---------- */
 @media (max-width: 900px) {
-  .nav__links, .nav__actions a:not(:last-child) { display: none; }
+  /* navbar: logo kiri, menu kanan */
+  .nav { display: flex; justify-content: space-between; padding: 16px var(--pad); }
+  .nav__links, .nav__vol { display: none; }
   .nav__menu { display: block; }
-  .hero__side { display: none; }
-  .hero__model { width: 70vw; }
-  .statement__product { --pw: 56vw; }
+  .nav__logo { width: 64px; }
+
+  /* hero */
+  .hero__side, .hero__scroll { display: none; }
+  .hero__trio { height: min(60vh, 92vw); }
+  .hero__bgword { top: 17vh; font-size: 22vw; }
+  .hero__bottom-r { right: auto; left: 50%; transform: translateX(-50%); }
+  .hero__angles button { padding: 8px 14px; }
+
+  /* statement */
+  .statement { --title-top: 24vh; }
+  .statement__product { --pw: 52vw; }
   .product__tag { display: none; }
-  .statement__copy, .statement__specs { bottom: 6vh; width: 42vw; min-width: 0; }
-  .drop__foot { grid-template-columns: 1fr; }
-  .drop__cta { justify-self: start; }
-  .card { --cw: 46vw; }
+  .statement__copy, .statement__specs { bottom: 5vh; min-width: 0; }
+  .statement__copy { width: 46vw; }
+  .statement__specs { width: 42vw; }
+
+  /* galeri */
+  .drop__stage { top: 12vh; height: 50vh; }
+  .card { --cw: 30vw; }
+  .drop__foot { grid-template-columns: 1fr; gap: 16px; }
+  .drop__cta { justify-self: start; width: 100%; }
+  .drop__cta p { display: none; }
+
+  /* footer */
+  .footer__row { flex-direction: column; gap: 8px; }
 }
 
-/* ===== gallery tone ===== */
-.nav__vol { opacity: .8; }
-.statement__specs li span { color: var(--muted); min-width: 52px; }
-.btn {
-  background: transparent;
-  color: var(--white);
-  border: 1px solid rgba(242,242,242,.4);
+/* ---------- HP ---------- */
+@media (max-width: 600px) {
+  /* preloader */
+  .preloader__jacket { height: auto; width: 88vw; }
+  .preloader__logo { width: 72vw; }
+  .preloader__tag { letter-spacing: .45em; margin-right: -.45em; }
+
+  /* hero */
+  .hero__meta--r { display: none; }
+  .hero__meta { top: 74px; }
+  .hero__trio { height: 66vh; }
+  .hero__bgword { top: 24vh; }
+
+  /* statement */
+  .statement { --title-size: 11.6vw; --title-top: 22vh; }
+  .statement__top-r { top: 11vh; }
+  .bracket--tl { top: 12vh; }
+  .statement__product { --pw: 60vw; }
+  .statement__copy p:last-child { display: none; }
+
+  /* galeri */
+  .drop__head { top: 72px; }
+  .card { --cw: 34vw; }
+  .drop__title { font-size: 12vw; }
+  .drop__name { font-size: 15px; }
+  .drop__arrow { width: 34px; height: 34px; }
 }
-.btn::before { background: var(--white); }
-.btn:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }

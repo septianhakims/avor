@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AVØR Archive — See Different.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body class="is-loading">
+    <!-- Logo AVØR (vektor) — dipakai ulang di preloader, navbar & footer -->
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="l-a" d="M4 50 L42 12 H60 L98 50 H84 L51 17 L18 50 Z" />
+        <path id="l-v" d="M72 12 H86 L117 43 L148 12 H162 L124 50 H110 Z" />
+        <path id="l-o" fill-rule="evenodd" d="M180 12 H210 Q226 12 226 28 V34 Q226 50 210 50 H180 Q164 50 164 34 V28 Q164 12 180 12 Z M181 20 Q172 20 172 28 V34 Q172 42 181 42 H209 Q218 42 218 34 V28 Q218 20 209 20 Z" />
+        <path id="l-slash" d="M163 47 L221 10 L226 15 L168 52 Z" />
+        <path id="l-r" fill-rule="evenodd" d="M238 12 H292 Q306 12 306 23 Q306 34 292 34 H283 L309 50 H294 L270 34 H247 V50 H238 Z M247 19 H291 Q298 19 298 23 Q298 27 291 27 H247 Z" />
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fafafa" />
+          <stop offset=".42" stop-color="#a6a6a6" />
+          <stop offset=".52" stop-color="#ededed" />
+          <stop offset="1" stop-color="#5a5a5a" />
+        </linearGradient>
+        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0" />
+          <stop offset=".5" stop-color="#fff" stop-opacity=".95" />
+          <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <clipPath id="logo-clip">
+          <use href="#l-a" /><use href="#l-v" /><use href="#l-o" /><use href="#l-slash" /><use href="#l-r" />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <!-- ============ PRELOADER ============ -->
+    <div class="preloader" aria-hidden="true">
+      <img class="preloader__jacket" src="assets/preloader-jacket.webp" alt="" />
+      <div class="preloader__center">
+        <svg class="preloader__logo" viewBox="0 0 312 62">
+          <g fill="url(#metal)"><use href="#l-a" class="l"/><use href="#l-v" class="l"/><g class="l"><use href="#l-o"/><use href="#l-slash"/></g><use href="#l-r" class="l"/></g>
+          <rect class="preloader__shine" x="-90" y="0" width="80" height="62" fill="url(#shine)" clip-path="url(#logo-clip)" />
+        </svg>
+        <p class="preloader__tag mono">See different.</p>
+      </div>
+      <div class="preloader__foot mono">
+        <span>AVØR Archive — Vol. 01</span>
+        <span>Winter 2026</span>
+      </div>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="nav">
+      <a class="nav__logo" href="#hero" aria-label="AVØR"><svg viewBox="0 0 312 62" fill="currentColor"><use href="#l-a" class="l"/><use href="#l-v" class="l"/><g class="l"><use href="#l-o"/><use href="#l-slash"/></g><use href="#l-r" class="l"/></svg></a>
+      <nav class="nav__links">
+        <a href="#hero" class="is-active">Index</a>
+        <a href="#statement">Exhibition</a>
+        <a href="#drop">Archive</a>
+        <a href="#">Studio</a>
+        <a href="#">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <span class="mono nav__vol">Vol. 01 — Winter 2026</span>
+        <button class="nav__menu" aria-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="hero">
+        <div class="hero__bgword" aria-hidden="true">ARCHIVE</div>
+
+        <!-- 3 angle: tiap orang 1 foto; yang aktif tajam & di depan, sisanya blur -->
+        <div class="hero__trio">
+          <div class="trio__p trio__p--left" data-i="0">
+            <img class="p__sharp" src="assets/model-left.png" alt="Model — left angle" />
+            <img class="p__blur" src="assets/model-left.png" alt="" aria-hidden="true" />
+          </div>
+          <div class="trio__p trio__p--right" data-i="2">
+            <img class="p__sharp" src="assets/model-right.png" alt="Model — right angle" />
+            <img class="p__blur" src="assets/model-right.png" alt="" aria-hidden="true" />
+          </div>
+          <div class="trio__p trio__p--center is-on" data-i="1">
+            <img class="p__sharp" src="assets/model-center.png" alt="Model — front angle" />
+            <img class="p__blur" src="assets/model-center.png" alt="" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div class="hero__meta hero__meta--l">
+          <span class="mono">Vol. 01</span>
+          <p>AVØR — See different.<br />A visual archive</p>
+        </div>
+        <div class="hero__meta hero__meta--r">
+          <span class="mono">(01)</span>
+          <p>One subject,<br />three angles.</p>
+        </div>
+
+        <div class="hero__side hero__side--l mono">Est. 2026 — Jakarta, ID</div>
+        <div class="hero__side hero__side--r mono">06°12′S — 106°49′E</div>
+
+        <div class="hero__scroll mono">
+          <span class="hero__scroll-line"><i></i></span>Scroll to explore
+        </div>
+        <div class="hero__bottom-r">
+          <div class="hero__angles mono">
+            <button data-i="0">Left</button>
+            <button data-i="1" class="is-active">Front</button>
+            <button data-i="2">Right</button>
+          </div>
+          <span class="mono hero__index"><b>02</b> / 03</span>
+        </div>
+      </section>
+
+      <!-- ============ STATEMENT ============ -->
+      <section class="statement" id="statement">
+        <span class="bracket bracket--tl"></span>
+        <span class="bracket bracket--r"></span>
+
+        <div class="statement__top-r mono">
+          Exhibition 01<br />The armor<br />series.
+        </div>
+
+        <h2 class="statement__title">
+          <span class="line"><span>Worn in</span></span>
+          <span class="line"><span>the dark</span></span>
+          <span class="line"><span>made to be seen.</span></span>
+        </h2>
+
+        <div class="statement__glow" aria-hidden="true"></div>
+
+        <!-- Produk: PNG transparan, hover = lihat bagian belakang -->
+        <figure class="statement__product">
+          <img
+            class="product__front"
+            src="assets/jacket-front.png"
+            alt="AVØR Tech Puffer Jacket — front"
+          />
+          <img
+            class="product__back"
+            src="assets/jacket-back.png"
+            alt="AVØR Tech Puffer Jacket — back"
+          />
+          <figcaption class="product__tag mono">
+            <span>Fig. 01 — Tech Puffer Jacket</span
+            ><span class="product__hint">Hover — reverse view</span>
+          </figcaption>
+        </figure>
+
+        <div class="statement__copy">
+          <p>
+            A study of silhouette and shadow — pieces photographed and rendered
+            in black, built to be looked at slowly.
+          </p>
+          <p>
+            Each plate in the archive documents one form, one detail, one
+            angle. Nothing more, nothing less.
+          </p>
+        </div>
+
+        <ul class="statement__specs mono">
+          <li><span>Fig.</span>01 — Tech Puffer Jacket</li>
+          <li><span>Medium</span>Digital render, B/W</li>
+          <li><span>Series</span>Winter 2026</li>
+        </ul>
+      </section>
+
+      <!-- ============ DROP / GALLERY ============ -->
+      <section class="drop" id="drop">
+        <div class="drop__head">
+          <span class="mono">(02) Archive — Series 01</span>
+          <span class="mono drop__count"><b>01</b> / <i>10</i></span>
+        </div>
+
+        <div class="drop__stage">
+          <div class="drop__ring">
+            <div class="drop__spin">
+              <!-- cards di-generate dari js/main.js (LOOKS) -->
+            </div>
+          </div>
+        </div>
+
+        <div class="drop__foot">
+          <h3 class="drop__title">Series 01:<br />The<br />Armor</h3>
+
+          <div class="drop__mid">
+            <div class="drop__caption">
+              <span class="mono drop__look">Plate 01</span>
+              <span class="drop__name">Shell Parka</span>
+            </div>
+            <div class="drop__progress"><span></span></div>
+            <div class="drop__arrows">
+              <button class="drop__arrow" data-dir="-1" aria-label="Previous">
+                ←
+              </button>
+              <button class="drop__arrow" data-dir="1" aria-label="Next">
+                →
+              </button>
+            </div>
+          </div>
+
+          <div class="drop__cta">
+            <a href="#" class="btn">Open full archive ↗</a>
+            <p class="mono">
+              Plates from the AVØR winter archive — photographed, rendered and
+              collected in one room.
+            </p>
+          </div>
+        </div>
+
+        <div class="cursor" aria-hidden="true">
+          <span class="cursor__label">Next →</span>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <footer class="footer">
+        <div class="footer__row mono">
+          <span>© 2026 AVØR™</span>
+          <span>Instagram — TikTok — Journal</span>
+          <span>Back to top ↑</span>
+        </div>
+        <div class="footer__word" aria-label="AVØR"><svg viewBox="0 0 312 62" fill="currentColor"><use href="#l-a" class="l"/><use href="#l-v" class="l"/><g class="l"><use href="#l-o"/><use href="#l-slash"/></g><use href="#l-r" class="l"/></svg></div>
+      </footer>
+    </main>
+  </body>
+</html>
